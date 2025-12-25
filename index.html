@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokédex</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="assets/Unknown.svg" alt="Pokédex Logo">
+      <h1 class="title">Pokédex</h1>
+    </div>
+
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="Pokémon suchen (mind. 3 Buchstaben)" />
+      <button id="searchBtn" disabled>Suchen</button>
+      <button id="resetBtn" class="secondary" hidden>Zurücksetzen</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message" hidden></p>
+
+    <section id="cardGrid" class="grid" aria-live="polite"></section>
+
+    <div class="actions">
+      <button id="loadMoreBtn">Mehr laden</button>
+    </div>
+  </main>
+
+  <div id="loading" class="loading" hidden>
+    <div class="spinner" aria-label="Lädt"></div>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-label="Pokémon Details">
+      <button class="overlay-close" id="overlayClose" aria-label="Schließen">×</button>
+      <button class="overlay-nav left" id="overlayPrev" aria-label="Vorheriges">‹</button>
+      <button class="overlay-nav right" id="overlayNext" aria-label="Nächstes">›</button>
+      <div id="overlayContent"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
